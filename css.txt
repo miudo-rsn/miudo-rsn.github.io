@@ -1,44 +1,17 @@
-* {
-    font-family: 'Arial', sans-serif;
-    box-sizing: border-box;
-    user-select: none;
+body{
+    background-color: #051120;
     margin: 0;
-    padding: 0;
-    
+    padding: 8px;
 }
-
-:root {
-    --text-color: #fff;
-    --background-color: #131313;
-    --background-menu: #131313;
+ 
+#conteudo{
+    border: #02050D 2px solid ;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
 }
-
-body, html {background: var(--background-color); font-size: 16px;}
-
-.nav-bar {
-    display: flex;
-    padding: 30px 20px;
-    justify-content: center;
-    background: var(--background-menu);
-    color: var(--text-color);
-    justify-content: space-evenly;
-    text-align: center;
-}
-
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-}
-
-.nav-bar ul {
-    display: flex;
-    list-style: none;
-}
-
-.nav-bar ul li {
-    margin: 0 10px;
-}
-
+ 
 #menu{
     text-decoration: none;
     position: sticky;
@@ -54,32 +27,16 @@ body, html {background: var(--background-color); font-size: 16px;}
     color: white;
 }
  
-.nav-bar a {
+#menu a {
     text-decoration: none;
-    color: var(--text-color);
+    color: #6A7C93;
 }
  
-.nav-bar a:hover {
+#menu a:hover {
     color: white;
+    background-color: #1F6EFD;
     border-radius: 5px;
     padding: 2px 6px;
-    border-shadow: 0px 0px 5px #1F6EFD;
-}
-
-@media screen and (max-width: 768px) {
-    .nav-bar ul {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    .nav-bar {
-        text-align: center;
-    }
- 
-    .nav-bar li {
-        display: none;
-    }
 }
  
 #banner{
@@ -145,6 +102,11 @@ body, html {background: var(--background-color); font-size: 16px;}
     padding: 10px 24px;
     margin-right: 0;
 }
+
+#verProjetos a{
+    text-decoration: none;
+    color: white;
+}
  
 #curriculo{
     margin-right: 0;
@@ -177,12 +139,15 @@ body, html {background: var(--background-color); font-size: 16px;}
     display: block;
     width: 30px;
 }
- 
-#mProjetos{
+
+/* ---------- SEÇÕES (Sobre, Projetos, Certificados, Contato) ---------- */
+
+.secao{
     padding: 0 25px;
+    scroll-margin-top: 70px; /* evita que o menu fixo cubra o título ao clicar */
 }
  
-#titulo{
+.titulo{
     margin-top: 20px;
     margin-bottom: 20px;
     color: white;
@@ -190,13 +155,28 @@ body, html {background: var(--background-color); font-size: 16px;}
     font-size: 30px;
 }
  
-#desProjeto{
+.descricao-secao{
     margin-bottom: 20px;
     max-width: 60ch;
     color: #6A7C93;
     font-family: 'Poppins', sans-serif;
     font-size: 12px;
 }
+
+/* ---------- SOBRE ---------- */
+
+.sobre-bloco{
+    margin-bottom: 20px;
+}
+
+.sobre-subtitulo{
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+/* ---------- CARDS (projetos e certificados) ---------- */
  
 .projetos{
     display: grid;
@@ -232,6 +212,7 @@ body, html {background: var(--background-color); font-size: 16px;}
 }
  
 .ferramentas{
+    display: flex;
     flex-wrap: wrap;
     margin-left: 4px;
 }
@@ -244,6 +225,7 @@ body, html {background: var(--background-color); font-size: 16px;}
     margin: 5px;
     margin-bottom: 10px;
     font-size: 12px;
+    font-family: 'Poppins', sans-serif;
 }
  
 .projeto-descricao{
@@ -273,16 +255,84 @@ body, html {background: var(--background-color); font-size: 16px;}
     font-size: 12px;
 }
  
-#vp{
+.vp{
     text-decoration: none;
     color: #0D3F91;
 }
  
-#iconGit{
+.iconGit{
     margin-left: 0;
     width: auto;
 }
  
-#git{
+.git{
     width: 15px;
+}
+
+/* ---------- CONTATO ---------- */
+
+.contato-lista{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.contato-item{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #6A7C93;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+
+.contato-item a{
+    color: white;
+    text-decoration: none;
+}
+
+.contato-item a:hover{
+    color: #1F6EFD;
+}
+
+/* ---------- RODAPÉ ---------- */
+
+#rodape{
+    border-top: #02050D 2px solid;
+    padding: 20px;
+    text-align: center;
+    color: #6A7C93;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+}
+
+/* ---------- CELULAR ---------- */
+
+@media screen and (max-width: 600px) {
+
+    #menu{
+        flex-wrap: wrap;
+        justify-content: center;
+        min-width: 0;
+    }
+
+    /* os paddings do menu estão inline no HTML, por isso o !important */
+    #menu div{
+        padding: 8px 10px !important;
+    }
+
+    /* "Fabricio" fica sozinho na primeira linha */
+    #menu div:first-child{
+        width: 100%;
+        text-align: center;
+    }
+
+    #descricao{
+        width: 100%;
+    }
+
+    .titulo{
+        font-size: 24px;
+    }
 }
